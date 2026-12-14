@@ -1,8 +1,9 @@
-import {readFileSync,statSync,openSync,readSync,closeSync} from "node:fs";
+import {appendFileSync,readFileSync,statSync,openSync,readSync,closeSync} from "node:fs";
 import {join} from "node:path";
+let status="";
 let lastRead=0, snapshot=null, lastPause, lastSession, witnessed;
 function currentRun(path,mtime) {
- // Older 1.0 game builds stop writing on pause. Reject a previous process's file.
+ // The game stops writing during a pause. Reject a previous process's file.
  const header=Buffer.alloc(100);
  const fd=openSync(join(path,"Logs","FactoryGame.log"),"r");
  try {readSync(fd,header,0,100,0)} finally {closeSync(fd)}
@@ -37,10 +38,17 @@ export function localRates(host,info){
    const stamp=statSync(path).mtimeMs;
    const data=JSON.parse(readFileSync(path,"utf8"));
    const age=now-stamp;
-   const hold=paused && age>=8500 && (witnessed===stamp || (witnessed===undefined && currentRun(join(process.env.LOCALAPPDATA,"FactoryGame","Saved"),stamp)));
+   const hold=paused && age>=8500 && (witnessed===stamp || (currentRun(join(process.env.LOCALAPPDATA,"FactoryGame","Saved"),stamp)));
    snapshot=parseSink(data,hold?0:age);
    if(snapshot){witnessed=stamp; snapshot.paused=paused;}
   } catch {snapshot=null}
+ }
+ if(process.env.AWESOME_SINK_DIAGNOSTICS==="1"){
+  const next=snapshot?(paused?"held":"active"):"missing";
+  if(next!==status){
+   status=next;
+   try{appendFileSync(join(process.env.LOCALAPPDATA,"FactoryGame","Saved","SinkMonitor-status.log"),new Date().toISOString()+" "+status+" types="+(snapshot?.size??0)+"\n")}catch{}
+  }
  }
  return snapshot;
 }
@@ -56,7 +64,7 @@ export function sinkView(slot,page,rates,prices,icon,format,lang) {
  const rows=Array.from(rates||[]).filter(([,n])=>n>0).sort(([a],[b])=>a.localeCompare(b));
  const pages=Math.max(1,Math.ceil(rows.length/5));
  const index=page%pages;
- const result=view=>({view:rates?.paused&&slot<2?{...view,sub:slot===0?"/min · Pause":"Pause",tone:"dim"}:view,items:[],pages});
+ const result=view=>({view:rates?.paused&&slot<2?{...view,sub:slot===0?"/min Â· Pause":"Pause",tone:"dim"}:view,items:[],pages});
  const blank={icon:"sink",title:"",value:"",tone:"dim"};
  const label=slot===0?"Point"+(da?"":"s"):da?"Varer":"Items";
  if(!rates)return result(slot>1?blank:{icon:"sink",title:label,value:"?",sub:"Sink ?",tone:"dim"});

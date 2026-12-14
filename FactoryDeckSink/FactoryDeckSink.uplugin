@@ -1,8 +1,8 @@
 {
   "FileVersion": 3,
-  "Version": 3,
-  "VersionName": "1.0.2",
-  "SemVersion": "1.0.2",
+  "Version": 4,
+  "VersionName": "1.0.3",
+  "SemVersion": "1.0.3",
   "FriendlyName": "AWESOME Sink Monitor",
   "Description": "Counts items accepted by AWESOME Sinks across your factory. Optional Factory Deck integration with Ficsit Remote Monitoring.",
   "GameVersion": ">=523335",

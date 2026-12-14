@@ -6,6 +6,23 @@ Every AWESOME Sink in the world contributes to the same count. Mix items on a be
 
 [Download the latest release](https://github.com/xinv3st/AWESOME-Sink-Monitor/releases/latest) · [Installation](#installation) · [Report an issue](https://github.com/xinv3st/AWESOME-Sink-Monitor/issues)
 
+## Same factory, two different readings
+
+[![Two Stream Deck Plus examples with identical production. Plastic changes from plus 80 to minus 20, Rubber from plus 80 to plus 60.](docs/comparison.png)](docs/comparison.png)
+
+[Without the mod](docs/without.png) · [With the mod](docs/with.png)
+
+Both factories make 80 Plastic and 80 Rubber per minute. Machines consume neither material. The Sink accepts 100 Plastic and 20 Rubber.
+
+| Production key | Without Sink usage | With Sink usage | What happens in storage |
+| --- | ---: | ---: | --- |
+| Plastic | +80/min | **−20/min** | Loses 1,200 units per hour |
+| Rubber | +80/min | **+60/min** | Gains 3,600 units per hour while space remains |
+
+The red Plastic key explains why a container can empty even while the original Production screen shows a surplus. All other production keys stay the same. These are illustrative layouts using the original and extended Factory Deck key renderers.
+
+## Inside the Sink folder
+
 ![Plastic production stays at 80 per minute while the Sink draws up to 100 and net production falls to minus 20](docs/monitor.gif)
 
 *Selected Stream Deck keys rendered by Factory Deck with example data. No machine consumption in this example. At 100 Plastic and 20 Rubber per minute, the Sink earns about 8,700 points per minute. The extra 20 Plastic comes from storage.*
@@ -29,7 +46,7 @@ Tested on Satisfactory 1.2.6 (build 523335) with SML 3.12.1 and FRM 1.5.6. For s
 
 1. Close the game. Install SML with Satisfactory Mod Manager. For manual installation, extract **AWESOME-Sink-Monitor-Steam.zip** into the game's FactoryGame/Mods folder. If you already installed the mod through the manager, skip manual extraction. The internal folder and module stay named **FactoryDeckSink** for compatibility. Use one copy only.
 2. For local JSON counts alone, launch your world. For Stream Deck, also install FRM with the mod manager while the game is closed.
-3. Install Factory Deck 1.9.1.0 separately and connect it to FRM on localhost. Quit Stream Deck from the system tray, extract **AWESOME-Sink-Monitor-Companion.zip** and run Install.cmd. It checks the original plugin hash and saves a backup. Factory Deck itself is not included.
+3. Install Factory Deck 1.9.1.0 separately and connect it to FRM on localhost. If upgrading from 1.0.0–1.0.2, run Restore.cmd from your previous companion with Stream Deck closed first. Quit Stream Deck from the system tray, extract **AWESOME-Sink-Monitor-Companion.zip** and run Install.cmd. It checks the original plugin hash and saves a backup. Factory Deck itself is not included.
 4. Restart Stream Deck and open Sink.streamDeckProfile. Copy the Sink folder from the imported profile to a free key in your own Factory Deck profile. Existing Production keys automatically include the new consumption.
 5. Load your world. If FRM is offline, run `/frm http start` in the in-game chat. Allow a minute for the rolling average to fill.
 

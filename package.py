@@ -47,7 +47,7 @@ with zipfile.ZipFile(out/'AWESOME-Sink-Monitor-Companion.zip','w',zipfile.ZIP_DE
   if f.suffix in ['.cmd','.mjs']:z.write(f,f.name)
  z.write(profile,profile.name)
  z.write('README.md')
- z.write('docs/monitor.gif')
+ for name in ['monitor.gif','comparison.png','with.png','without.png']:z.write('docs/'+name)
 files=[out/f for f in ('FactoryDeckSink.zip','AWESOME-Sink-Monitor-Steam.zip','AWESOME-Sink-Monitor-Companion.zip')]
 for f in files:
  with zipfile.ZipFile(f) as z:assert z.testzip() is None
