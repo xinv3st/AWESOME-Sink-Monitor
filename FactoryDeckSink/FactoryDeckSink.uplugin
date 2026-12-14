@@ -1,0 +1,29 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0.0",
+  "SemVersion": "1.0.0",
+  "FriendlyName": "Factory Deck Sink",
+  "Description": "Counts items accepted by AWESOME Sinks across the local factory. Companion for Factory Deck and Ficsit Remote Monitoring.",
+  "GameVersion": ">=523335",
+  "RequiredOnRemote": false,
+  "CanContainContent": false,
+  "Modules": [
+    {
+      "Name": "FactoryDeckSink",
+      "Type": "Runtime",
+      "LoadingPhase": "PostDefault"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "SML",
+      "Enabled": true,
+      "SemVersion": "^3.12.1"
+    }
+  ],
+  "CreatedBy": "Andreas Udby Andersen",
+  "CreatedByURL": "https://github.com/xinv3st",
+  "DocsURL": "https://github.com/xinv3st/FactoryDeckSink",
+  "SupportURL": "https://github.com/xinv3st/FactoryDeckSink/issues"
+}
