@@ -40,7 +40,7 @@ with zipfile.ZipFile(profile,'w',zipfile.ZIP_DEFLATED) as z:
  put(z,root+'manifest.json',dict(Device=dict(Model=model,UUID=''),Name='AWESOME Sink Monitor',Pages=dict(Current=home,Default=blank,Pages=[home]),Version='3.0'))
  put(z,path(blank)+'manifest.json',page('',None))
  put(z,path(home)+'manifest.json',page('AWESOME Sink Monitor',{'0,0':entry}))
- z.write(mod/'Resources/Icon128.png',path(home)+'Images/Sink.png')
+ z.write('docs/Sink.png',path(home)+'Images/Sink.png')
  put(z,path(folder)+'manifest.json',page('Sink',keys))
 with zipfile.ZipFile(out/'AWESOME-Sink-Monitor-Companion.zip','w',zipfile.ZIP_DEFLATED) as z:
  for f in Path('Companion').iterdir():

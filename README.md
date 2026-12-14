@@ -1,14 +1,16 @@
 # AWESOME Sink Monitor
 
-**See where your surplus goes in Satisfactory.** Track every item accepted by an AWESOME Sink, even when several materials share a belt. No belt monitors or manual assignments are needed.
+**Is your factory making a surplus, or is the AWESOME Sink draining your storage?** See how many items go into the Sink each minute and how many points they earn. Factory Deck includes those items in your production balance so you can spot a shortage before your containers run dry.
+
+Every AWESOME Sink in the world contributes to the same count. Mix items on a belt, change a splitter or build another Sink. There is nothing to assign or recalibrate.
 
 [Download the latest release](https://github.com/xinv3st/AWESOME-Sink-Monitor/releases/latest) · [Installation](#installation) · [Report an issue](https://github.com/xinv3st/AWESOME-Sink-Monitor/issues)
 
 ![Plastic production stays at 80 per minute while the Sink draws up to 100 and net production falls to minus 20](docs/monitor.gif)
 
-*Illustrated example with no machine consumption. At 100 Plastic and 20 Rubber per minute, the Sink earns about 8,700 points per minute. The extra 20 Plastic comes from storage.*
+*Selected Stream Deck keys rendered by Factory Deck with example data. No machine consumption in this example. At 100 Plastic and 20 Rubber per minute, the Sink earns about 8,700 points per minute. The extra 20 Plastic comes from storage.*
 
-## What it adds
+## How it works
 
 The game mod counts accepted items across all Sinks and writes a local JSON file. The optional Stream Deck companion combines those counts with Ficsit Remote Monitoring (FRM) in Factory Deck. It leaves FRM, recipes, rewards and save files unchanged.
 
