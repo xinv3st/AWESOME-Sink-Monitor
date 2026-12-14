@@ -5,6 +5,9 @@ def uid():return str(uuid4())
 out=Path(sys.argv[2])
 out.mkdir(exist_ok=True)
 mod=Path('FactoryDeckSink')
+metadata=json.loads((mod/'FactoryDeckSink.uplugin').read_text())
+assert metadata['Version']==int(metadata['SemVersion'].split('.')[0])
+assert metadata['VersionName']==metadata['SemVersion']
 bin=Path(sys.argv[1])
 dll='FactoryGameSteam-FactoryDeckSink-Win64-Shipping.dll'
 modules={'BuildId':'SML','Modules':{'FactoryDeckSink':dll}}
