@@ -36,5 +36,5 @@ else {
   fs.writeFileSync(helper,source,{flag:'wx'});
   try {fs.renameSync(temp,plugin)}catch(e){fs.unlinkSync(helper);throw e}
  } finally {if(fs.existsSync(temp))fs.unlinkSync(temp)}
- console.log('Factory Deck Sink installed. Restart Stream Deck.');
+ console.log('AWESOME Sink Monitor installed. Restart Stream Deck.');
 }

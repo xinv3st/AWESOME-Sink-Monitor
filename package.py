@@ -9,7 +9,7 @@ bin=Path(sys.argv[1])
 dll='FactoryGameSteam-FactoryDeckSink-Win64-Shipping.dll'
 modules={'BuildId':'SML','Modules':{'FactoryDeckSink':dll}}
 def put(z,path,obj):z.writestr(path,json.dumps(obj,indent=2))
-for name,prefix in [('FactoryDeckSink','Windows/'),('FactoryDeckSink-Steam','FactoryDeckSink/')]:
+for name,prefix in [('FactoryDeckSink','Windows/'),('AWESOME-Sink-Monitor-Steam','FactoryDeckSink/')]:
  with zipfile.ZipFile(out/(name+'.zip'),'w',zipfile.ZIP_DEFLATED) as z:
   for f in ['FactoryDeckSink.uplugin','Resources/Icon128.png']:z.write(mod/f,prefix+f)
   z.write(bin/dll,prefix+'Binaries/Win64/'+dll)
@@ -37,17 +37,18 @@ for i,k in enumerate(['1,0','2,0','3,0','0,1','1,1','2,1','3,1']):
 profile=out/'Sink.streamDeckProfile'
 with zipfile.ZipFile(profile,'w',zipfile.ZIP_DEFLATED) as z:
  put(z,'package.json',dict(AppVersion='7.1.0.0',DeviceModel=model,DeviceSettings=None,FormatVersion=1,OSType='Windows',OSVersion='10.0',RequiredPlugins=[plugin]))
- put(z,root+'manifest.json',dict(Device=dict(Model=model,UUID=''),Name='Factory Deck Sink',Pages=dict(Current=home,Default=blank,Pages=[home]),Version='3.0'))
+ put(z,root+'manifest.json',dict(Device=dict(Model=model,UUID=''),Name='AWESOME Sink Monitor',Pages=dict(Current=home,Default=blank,Pages=[home]),Version='3.0'))
  put(z,path(blank)+'manifest.json',page('',None))
- put(z,path(home)+'manifest.json',page('Factory Deck Sink',{'0,0':entry}))
+ put(z,path(home)+'manifest.json',page('AWESOME Sink Monitor',{'0,0':entry}))
  z.write(mod/'Resources/Icon128.png',path(home)+'Images/Sink.png')
  put(z,path(folder)+'manifest.json',page('Sink',keys))
-with zipfile.ZipFile(out/'FactoryDeckSink-Companion.zip','w',zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(out/'AWESOME-Sink-Monitor-Companion.zip','w',zipfile.ZIP_DEFLATED) as z:
  for f in Path('Companion').iterdir():
   if f.suffix in ['.cmd','.mjs']:z.write(f,f.name)
  z.write(profile,profile.name)
  z.write('README.md')
-files=[out/f for f in ('FactoryDeckSink.zip','FactoryDeckSink-Steam.zip','FactoryDeckSink-Companion.zip')]
+ z.write('docs/monitor.gif')
+files=[out/f for f in ('FactoryDeckSink.zip','AWESOME-Sink-Monitor-Steam.zip','AWESOME-Sink-Monitor-Companion.zip')]
 for f in files:
  with zipfile.ZipFile(f) as z:assert z.testzip() is None
 (out/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256(f.read_bytes()).hexdigest()+'  '+f.name+'\n' for f in files))
