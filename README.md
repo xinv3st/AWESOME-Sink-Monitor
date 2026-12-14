@@ -1,12 +1,18 @@
 # AWESOME Sink Monitor
 
-**Is your factory making a surplus, or is the AWESOME Sink draining your storage?** See how many items go into the Sink each minute and how many points they earn. Factory Deck includes those items in your production balance so you can spot a shortage before your containers run dry.
+**An unofficial add-on for [Ficsit Remote Monitoring (FRM)](https://ficsit.app/mod/FicsitRemoteMonitoring) workflows in Satisfactory.**
+
+FRM reports factory production and machine usage. AWESOME Sink Monitor adds a separate count of what your Sinks consume. If you produce 80 Plastic per minute and send 100 to the Sink, your storage loses 20 per minute.
+
+**What you can use today** — The public game mod writes local item counts to `%LOCALAPPDATA%/FactoryGame/Saved/FactoryDeckSink.json`. It works with SML alone. It does not add an FRM endpoint or change FRM’s own production figures.
+
+**Stream Deck preview** — The screens below show the author’s private Factory Deck plugin combining both data sources. Factory Deck is not included or publicly distributed here. The companion download only works if you already have Factory Deck 1.9.1.0.
 
 Every AWESOME Sink in the world contributes to the same count. Mix items on a belt, change a splitter or build another Sink. There is nothing to assign or recalibrate.
 
 [Download the latest release](https://github.com/xinv3st/AWESOME-Sink-Monitor/releases/latest) · [Installation](#installation) · [Report an issue](https://github.com/xinv3st/AWESOME-Sink-Monitor/issues)
 
-## Same factory, two different readings
+## Factory Deck preview · Same factory, two different readings
 
 [![Two Stream Deck Plus examples with identical production. Plastic changes from plus 80 to minus 20, Rubber from plus 80 to plus 60.](docs/comparison.png)](docs/comparison.png)
 
@@ -45,10 +51,14 @@ Tested on Satisfactory 1.2.6 (build 523335) with SML 3.12.1 and FRM 1.5.6. For s
 ## Installation
 
 1. Close the game. Install SML with Satisfactory Mod Manager. For manual installation, extract **AWESOME-Sink-Monitor-Steam.zip** into the game's FactoryGame/Mods folder. If you already installed the mod through the manager, skip manual extraction. The internal folder and module stay named **FactoryDeckSink** for compatibility. Use one copy only.
-2. For local JSON counts alone, launch your world. For Stream Deck, also install FRM with the mod manager while the game is closed.
-3. Install Factory Deck 1.9.1.0 separately and connect it to FRM on localhost. If upgrading from 1.0.0–1.0.2, run Restore.cmd from your previous companion with Stream Deck closed first. Quit Stream Deck from the system tray, extract **AWESOME-Sink-Monitor-Companion.zip** and run Install.cmd. It checks the original plugin hash and saves a backup. Factory Deck itself is not included.
-4. Restart Stream Deck and open Sink.streamDeckProfile. Copy the Sink folder from the imported profile to a free key in your own Factory Deck profile. Existing Production keys automatically include the new consumption.
-5. Load your world. If FRM is offline, run `/frm http start` in the in-game chat. Allow a minute for the rolling average to fill.
+2. Load your world. Read the local JSON file listed above. Divide each item count by the measured seconds and multiply by 60 for items per minute.
+
+### Optional integration for existing Factory Deck users only
+
+1. Install [FRM](https://ficsit.app/mod/FicsitRemoteMonitoring) with the mod manager while the game is closed.
+2. Connect your existing Factory Deck 1.9.1.0 installation to FRM on localhost. If upgrading from 1.0.0–1.0.2, run Restore.cmd from your previous companion with Stream Deck closed first. Quit Stream Deck from the system tray, extract **AWESOME-Sink-Monitor-Companion.zip** and run Install.cmd. It checks the original plugin hash and saves a backup. Factory Deck itself is not included.
+3. Restart Stream Deck and open Sink.streamDeckProfile. Copy the Sink folder from the imported profile to a free key in your own Factory Deck profile. Existing Production keys automatically include the new consumption.
+4. Load your world. If FRM is offline, run `/frm http start` in the in-game chat. Allow a minute for the rolling average to fill.
 
 ## Reading the keys
 
@@ -67,3 +77,4 @@ Quit Stream Deck, run Restore.cmd from the same companion release, then remove t
 Copy FactoryDeckSink into Mods in a configured SML checkout. Build FactoryGameSteam Win64 Shipping with the FactoryDeckSink module using the matching Coffee Stain Unreal Engine. Run `python package.py PATH_TO_BUILT_WIN64_FOLDER OUTPUT_FOLDER`. FactoryDeckSink.zip uses the merged Windows upload layout. The Steam zip is for manual installation. Run `node Tests/test.mjs PATH_TO_ORIGINAL_FACTORY_DECK_PLUGIN_JS` to test the integration against an unmodified local copy. Please report issues with versions and steps at [GitHub Issues](https://github.com/xinv3st/AWESOME-Sink-Monitor/issues). Do not post tokens or save files.
 
 Independent community add-on. Thanks to the teams behind SML and [Ficsit Remote Monitoring](https://docs.ficsit.app/ficsitremotemonitoring/latest/index.html).
+
