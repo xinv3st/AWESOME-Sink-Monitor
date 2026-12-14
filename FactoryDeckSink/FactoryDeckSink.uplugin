@@ -1,10 +1,10 @@
 {
   "FileVersion": 3,
   "Version": 1,
-  "VersionName": "1.0.4",
-  "SemVersion": "1.0.4",
+  "VersionName": "1.1.0",
+  "SemVersion": "1.1.0",
   "FriendlyName": "AWESOME Sink Monitor",
-  "Description": "Counts items accepted by AWESOME Sinks across your factory. Optional Factory Deck integration with Ficsit Remote Monitoring.",
+  "Description": "Unofficial add-on for Ficsit Remote Monitoring. Counts items consumed by all AWESOME Sinks for production monitoring.",
   "GameVersion": ">=523335",
   "RequiredOnRemote": false,
   "CanContainContent": false,
@@ -20,6 +20,12 @@
       "Name": "SML",
       "Enabled": true,
       "SemVersion": "^3.12.1"
+    },
+    {
+      "Name": "FicsitRemoteMonitoring",
+      "Enabled": true,
+      "Optional": false,
+      "SemVersion": "^1.5.6"
     }
   ],
   "CreatedBy": "Andreas Udby Andersen",

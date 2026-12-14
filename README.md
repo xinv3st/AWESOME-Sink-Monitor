@@ -2,11 +2,11 @@
 
 ## Unofficial add-on for Ficsit Remote Monitoring
 
-**Requires [Ficsit Remote Monitoring (FRM)](https://ficsit.app/mod/FicsitRemoteMonitoring) for production monitoring. Install FRM first, then [AWESOME Sink Monitor](https://ficsit.app/mod/2hmXxqHbZxhHF3).**
+**Requires [Ficsit Remote Monitoring (FRM)](https://ficsit.app/mod/FicsitRemoteMonitoring) for production monitoring. Install [AWESOME Sink Monitor](https://ficsit.app/mod/2hmXxqHbZxhHF3) in Satisfactory Mod Manager. Starting with 1.1.0, the manager automatically installs FRM if needed.**
 
 FRM tells you how much your factory produces and how much your machines use. This add-on tracks the missing part of the balance — what your AWESOME Sinks consume. If you produce 80 Plastic per minute and send 100 to the Sink, your storage loses 20 per minute.
 
-**You need a dashboard that reads both sources.** Installing the add-on alone gives you raw Sink counts. It does not update FRM’s built-in figures or install a dashboard. The Stream Deck examples use the author's private Factory Deck 1.9.1.0 plugin, which is not included in the companion download.
+**You need a dashboard that reads both sources.** The add-on provides raw Sink counts. It does not update FRM’s built-in figures or install a dashboard. The Stream Deck examples use the author's private Factory Deck 1.9.1.0 plugin, which is not included in the companion download.
 
 Every AWESOME Sink in the world contributes to the same count. Mix items on a belt, change a splitter or build another Sink. There is nothing to assign or recalibrate.
 
@@ -52,8 +52,8 @@ Tested on Satisfactory 1.2.6 (build 523335) with SML 3.12.1 and FRM 1.5.6. For s
 
 ## Installation
 
-1. **Install [Ficsit Remote Monitoring](https://ficsit.app/mod/FicsitRemoteMonitoring) first.** Close the game and use Satisfactory Mod Manager with SML 3.12.1 or compatible 3.x.
-2. **Add [AWESOME Sink Monitor](https://ficsit.app/mod/2hmXxqHbZxhHF3)** to the same mod profile. Version 1.0.4 declares only SML in its package, so check that FRM is installed and enabled separately.
+1. Close the game. In Satisfactory Mod Manager, choose your Windows Steam profile and install or update [AWESOME Sink Monitor](https://ficsit.app/mod/2hmXxqHbZxhHF3) to **1.1.0 or later**.
+2. The manager resolves both required mods automatically. It can reuse compatible installations of [FRM](https://ficsit.app/mod/FicsitRemoteMonitoring) (1.5.6 or newer within 1.x) and SML (3.12.1 or newer within 3.x). If you install the Steam ZIP manually, install both dependencies yourself first. Avoid duplicate manual and managed copies.
 3. Load your world. If FRM is offline, run `/frm http start` in the in-game chat.
 4. Configure your monitoring tool to combine FRM's production data with `%LOCALAPPDATA%/FactoryGame/Saved/FactoryDeckSink.json`. Divide each item count by the measured seconds and multiply by 60 for items per minute.
 

@@ -8,6 +8,8 @@ mod=Path('FactoryDeckSink')
 metadata=json.loads((mod/'FactoryDeckSink.uplugin').read_text())
 assert metadata['Version']==int(metadata['SemVersion'].split('.')[0])
 assert metadata['VersionName']==metadata['SemVersion']
+required={entry["Name"]:entry["SemVersion"] for entry in metadata["Plugins"] if entry.get("Enabled") and not entry.get("Optional",False)}
+assert required.get("FicsitRemoteMonitoring") and required.get("SML"),"Both FRM and SML must be mandatory"
 bin=Path(sys.argv[1])
 dll='FactoryGameSteam-FactoryDeckSink-Win64-Shipping.dll'
 modules={'BuildId':'SML','Modules':{'FactoryDeckSink':dll}}
